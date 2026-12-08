@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moviê — Pagamento</title>
+
+  <!-- Fontes com estilo retrô + corpo legível -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+          href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;0,800;1,700;1,800&display=swap"
+          rel="stylesheet"
+  />
+
+  <!-- Ícones Bootstrap -->
+  <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Estilos: primeiro global, depois específico da tela -->
+  <link rel="stylesheet" href="global.css" />
+  <link rel="stylesheet" href="style.css" />
+
+
+  <style>
+    :root {
+      /* Paleta retrô */
+      --bg-cream: #f4e6b3;
+      --surface-cream: #f7ecc2;
+      --card-caramel: #c86a19;
+      --header-brown: #4f2308;
+      --header-caramel: #c96d1e;
+      --accent-yellow: #f0be43;
+      --stripe-red: #9e2318;
+      --stripe-yellow: #e8b338;
+      --stripe-teal: #1d4e46;
+      --ink-dark: #2c1608;
+      --ink-brown: #5b290b;
+      --white: #ffffff;
+
+      /* Tipografia */
+      --font-logo: "Pacifico", cursive;
+      --font-body: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      /* Raios e sombras */
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 999px;
+      --shadow-poster: 0 10px 24px rgba(44, 22, 8, 0.22);
+      --shadow-card: 0 12px 28px rgba(44, 22, 8, 0.14);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font-family: inherit;
+    }
+
+    /* Cabeçalho superior */
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 28px;
+      background: linear-gradient(
+              90deg,
+              var(--header-brown) 0%,
+              var(--header-brown) 15%,
+              var(--header-caramel) 15%,
+              var(--header-caramel) 74%,
+              var(--header-brown) 76%,
+              var(--header-brown) 100%
+      );
+      position: relative;
+      z-index: 10;
+    }
+
+    .logo-movie {
+      font-family: var(--font-logo);
+      font-size: 1.9rem;
+      line-height: 1;
+      color: var(--accent-yellow);
+      text-shadow:
+              2px 2px 0 var(--stripe-red),
+              4px 4px 0 var(--header-brown);
+      display: inline-block;
+      transform: rotate(-4deg);
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .nav-list a {
+      color: var(--surface-cream);
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-list a:hover {
+      color: var(--accent-yellow);
+    }
+
+    /* Campo de busca */
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: var(--surface-cream);
+      color: var(--ink-brown);
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      width: 100%;
+      max-width: 230px;
+    }
+
+    .search-box i {
+      font-size: 0.85rem;
+      color: var(--ink-brown);
+    }
+
+    .search-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+    }
+
+    .search-box input::placeholder {
+      color: rgba(91, 41, 11, 0.7);
+    }
+
+    /* Ações de conta */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-outline,
+    .btn-solid {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline {
+      color: var(--accent-yellow);
+      border: 1.5px solid var(--accent-yellow);
+      background: transparent;
+    }
+
+    .btn-solid {
+      color: var(--ink-dark);
+      background-color: var(--accent-yellow);
+      border: 1.5px solid var(--accent-yellow);
+    }
+
+    .btn-outline:hover,
+    .btn-solid:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .payment-page {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 24px 56px;
+    }
+
+    /* Stepper superior */
+    .checkout-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 480px;
+      margin: 0 auto 36px;
+    }
+
+    .step-line {
+      flex: 1;
+      height: 2px;
+      background-color: var(--ink-dark);
+    }
+
+    .step-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      background-color: var(--accent-yellow);
+      color: var(--ink-dark);
+      border: 2px solid var(--accent-yellow);
+    }
+
+    .step-item.active .step-circle {
+      background-color: var(--card-caramel);
+      color: var(--ink-dark);
+      border-color: var(--card-caramel);
+    }
+
+    /* Layout principal */
+    .payment-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) minmax(320px, 560px);
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+    }
+
+    /* Coluna do pôster + faixas horizontais */
+    .poster-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .retro-stripes {
+      position: absolute;
+      left: -120px;
+      right: -40px;
+      top: 52%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      z-index: 0;
+    }
+
+    .stripe {
+      height: 42px;
+      width: 100%;
+    }
+
+    .stripe-red {
+      background-color: var(--stripe-red);
+    }
+
+    .stripe-yellow {
+      background-color: var(--stripe-yellow);
+    }
+
+    .stripe-teal {
+      background-color: var(--stripe-teal);
+    }
+
+    .movie-poster-card {
+      position: relative;
+      z-index: 1;
+      width: 235px;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: var(--shadow-poster);
+      background-color: var(--white);
+    }
+
+    .movie-poster-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Card de Pagamento */
+    .payment-card {
+      background-color: var(--card-caramel);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .payment-title {
+      font-size: 2rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--accent-yellow);
+      margin-bottom: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .payment-methods {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .payment-option {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background-color: var(--surface-cream);
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 12px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .payment-option:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-yellow);
+    }
+
+    .payment-option:focus-visible {
+      outline: 3px solid var(--accent-yellow);
+      outline-offset: 2px;
+    }
+
+    .method-icon {
+      font-size: 1.85rem;
+      color: var(--header-brown);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      flex-shrink: 0;
+    }
+
+    .method-icon--google {
+      font-size: 1.55rem;
+    }
+
+    .method-text {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .method-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-style: italic;
+      color: var(--header-brown);
+      line-height: 1.2;
+    }
+
+    .method-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-brown);
+      margin-top: 2px;
+    }
+
+    .method-chevron {
+      font-size: 1.15rem;
+      color: var(--ink-dark);
+      transition: transform 0.2s ease;
+    }
+
+    .payment-option[aria-expanded="true"] .method-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Botão Finalizar */
+    .btn-finalize {
+      margin-top: 20px;
+      width: 100%;
+      padding: 11px 24px;
+      border: none;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent-yellow);
+      color: var(--ink-dark);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .btn-finalize:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .site-header {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .header-nav {
+        order: 3;
+        flex-basis: 100%;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .payment-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .retro-stripes {
+        left: -24px;
+        right: -24px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .payment-card {
+        padding: 20px 16px;
+      }
+
+      .payment-title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+
+</head>
+<body>
+<!-- Cabeçalho global -->
+<header class="site-header">
+  <div class="header-left">
+    <a href="#" class="logo-movie" aria-label="Moviê Início">Moviê</a>
+  </div>
+
+  <nav class="header-nav" aria-label="Navegação principal">
+    <ul class="nav-list">
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Clássicos</a></li>
+      <li><a href="#">Em cartaz</a></li>
+      <li><a href="#">Gêneros</a></li>
+    </ul>
+
+    <form class="search-box" role="search" onsubmit="return false;">
+      <i class="bi bi-search" aria-hidden="true"></i>
+      <input
+              type="search"
+              placeholder="Busque seu filme..."
+              aria-label="Busque seu filme"
+      />
+    </form>
+  </nav>
+
+  <div class="header-actions">
+    <a href="#" class="btn-outline">Entre</a>
+    <a href="#" class="btn-solid">Cadastre-se</a>
+  </div>
+</header>
+
+<!-- Conteúdo principal da tela de Pagamento -->
+<main class="payment-page">
+  <!-- Stepper / progresso do checkout -->
+  <section class="checkout-stepper" aria-label="Etapas da compra">
+    <span class="step-line"></span>
+
+    <div class="step-item completed" title="Seleção do filme">
+      <span class="step-circle"><i class="bi bi-film"></i></span>
+    </div>
+
+    <span class="step-line"></span>
+
+    <div class="step-item completed" title="Ingresso / Sessão">
+      <span class="step-circle"><i class="bi bi-ticket-perforated-fill"></i></span>
+    </div>
+
+    <span class="step-line"></span>
+
+    <div class="step-item active" aria-current="step" title="Pagamento">
+      <span class="step-circle"><i class="bi bi-credit-card-2-front-fill"></i></span>
+    </div>
+
+    <span class="step-line"></span>
+
+    <div class="step-item" title="Confirmação">
+      <span class="step-circle"><i class="bi bi-check2"></i></span>
+    </div>
+
+    <span class="step-line"></span>
+  </section>
+
+  <!-- Grid principal: pôster à esquerda + painel de pagamento à direita -->
+  <div class="payment-grid">
+    <!-- Faixas retrô horizontais atrás do pôster -->
+    <div class="poster-stage">
+      <div class="retro-stripes" aria-hidden="true">
+        <span class="stripe stripe-red"></span>
+        <span class="stripe stripe-yellow"></span>
+        <span class="stripe stripe-teal"></span>
+      </div>
+
+      <figure class="movie-poster-card">
+        <!-- Substitua o src pela imagem local do pôster de Adoráveis Mulheres -->
+ <img src="./images">
+      </figure>
+    </div>
+
+    <!-- Card de Pagamento -->
+    <section class="payment-card" aria-labelledby="payment-title">
+      <h1 id="payment-title" class="payment-title">Pagamento</h1>
+
+      <div class="payment-methods" role="list">
+        <!-- Cartão de crédito -->
+        <button type="button" class="payment-option" role="listitem">
+            <span class="method-icon" aria-hidden="true">
+              <i class="bi bi-credit-card-2-front-fill"></i>
+            </span>
+          <span class="method-text">
+              <strong class="method-name">Cartão de crédito</strong>
+              <span class="method-sub">parcela em até 3x</span>
+            </span>
+          <i class="bi bi-chevron-down method-chevron" aria-hidden="true"></i>
+        </button>
+
+        <!-- Cartão de débito -->
+        <button type="button" class="payment-option" role="listitem">
+            <span class="method-icon" aria-hidden="true">
+              <i class="bi bi-credit-card-fill"></i>
+            </span>
+          <span class="method-text">
+              <strong class="method-name">Cartão de débito</strong>
+            </span>
+          <i class="bi bi-chevron-down method-chevron" aria-hidden="true"></i>
+        </button>
+
+        <!-- Pix -->
+        <button type="button" class="payment-option" role="listitem">
+            <span class="method-icon" aria-hidden="true">
+              <i class="bi bi-qr-code-scan"></i>
+            </span>
+          <span class="method-text">
+              <strong class="method-name">Pix</strong>
+            </span>
+          <i class="bi bi-chevron-down method-chevron" aria-hidden="true"></i>
+        </button>
+
+        <!-- Google Play -->
+        <button type="button" class="payment-option" role="listitem">
+            <span class="method-icon method-icon--google" aria-hidden="true">
+              <i class="bi bi-google"></i>
+            </span>
+          <span class="method-text">
+              <strong class="method-name">Google play</strong>
+            </span>
+          <i class="bi bi-chevron-down method-chevron" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <button type="button" class="btn-finalize">Finalizar</button>
+    </section>
+  </div>
+</main>
+</body>
+</html>
